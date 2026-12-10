@@ -115,14 +115,14 @@ a{color:inherit}
 .dctl button:hover,.dctl button:focus-visible{background:var(--light);color:var(--slate)}
 .dctl .cnt{font-size:15px;opacity:.8;margin-right:auto;font-variant-numeric:tabular-nums}
 .dots{display:flex;gap:6px;margin-right:16px}.dots i{width:22px;height:3px;background:rgba(233,255,250,.3);transition:background .3s}.dots i.on{background:var(--mint)}
-@media(max-width:600px){.dots{display:none}.dctl .fs{padding:0 12px}}
+@media(max-width:600px){.dots{display:none}}
 </style>
 <section class="band ctx" id="context">
 <div class="wrap">
 <div class="how rv"><div><p class="kick">Вводная</p><h2 style="margin-top:14px">На чём основан разговор</h2></div><p class="lead">Рынок медиатехнологий, мировые кластеры и что уже сделано в кластере — с этого начиналась сессия.</p></div>
 <div class="dk2 rv">
 <div class="deckv" id="deck"></div>
-<div class="dctl"><span class="cnt" id="dcnt">1 / 8</span><span class="dots" id="ddots"></span><button type="button" id="dprev" aria-label="Предыдущий слайд">←</button><button type="button" id="dnext" aria-label="Следующий слайд">→</button><button type="button" class="fs" id="dfs">На весь экран</button></div>
+<div class="dctl"><span class="cnt" id="dcnt">1 / 8</span><span class="dots" id="ddots"></span><button type="button" id="dprev" aria-label="Предыдущий слайд">←</button><button type="button" id="dnext" aria-label="Следующий слайд">→</button></div>
 </div>
 </div>
 </section>
@@ -471,7 +471,6 @@ deck.addEventListener('scroll',()=>{const k=Math.round(deck.scrollLeft/deck.clie
 const dgo=k=>{di=(k+SL.length)%SL.length;deck.scrollTo({left:di*deck.clientWidth,behavior:'smooth'});dset()};
 document.getElementById('dprev').addEventListener('click',()=>dgo(di-1));
 document.getElementById('dnext').addEventListener('click',()=>dgo(di+1));
-document.getElementById('dfs').addEventListener('click',()=>{deck.children[di].click();try{const r=lb.requestFullscreen&&lb.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}});
 
 lb.querySelector('.x').addEventListener('click',close);
 lb.querySelector('.p').addEventListener('click',()=>{k=(k-1+list.length)%list.length;show()});
